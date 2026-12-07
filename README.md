@@ -68,8 +68,8 @@ CompatibilityレンダラーとWeb向けシングルスレッドのプリセッ�
 
 書き出し後は出力先でHTTPサーバーを起動し、ブラウザから開いてください。音声の再生には最初のクリックなどが必要な場合があります。ブラウザや配信先の容量・保存領域・性能は実際の環境で確認してください。
 
-### GitHub Pagesでの公開
+### Cloudflare Workersでの公開
 
-`.github/workflows/web-pages.yml` は、`main` または `web-release` へのpush時に Godot 4.7.2 でWeb版を生成し、GitHub Pagesへ公開します。リポジトリの Settings → Pages → Build and deployment → Source を **GitHub Actions** に設定してください。`github-pages` 環境のブランチ制限が有効な場合は、公開元ブランチを許可します。処理結果と公開URLはGitHubのActions画面で確認できます。
+`.github/workflows/web-workers.yml` は `web-release` へのpushで Godot 4.7.2 のWeb版を生成し、WASMをgzip圧縮して25 MiB以内か検査します。Workerが `Content-Encoding: gzip` を付けて配信します。ローカル配信テストで解凍結果、WASM、HTTP応答も確認します。
 
-`build/` はGitに含めず、WebファイルはGitHub Actionsで毎回生成します。指定以外のブランチへのpushでは公開されません。Godotのバージョンを変更した場合は、ワークフローのバージョンとダウンロードファイルの検証用ハッシュも更新してください。
+公開先は専用の `godot-web-horde-hunter` Workerです。初期状態では公開を無効にしています。初回設定と無料枠の確認手順は [公開手順](deployment/README.md) を参照してください。`build/` と `dist/` はGitに含めず、GitHub Actionsで毎回生成します。Godotのバージョンを変更した場合は、ワークフローのバージョンとダウンロードファイルの検証用ハッシュも更新してください。

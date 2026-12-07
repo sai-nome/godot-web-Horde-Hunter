@@ -3,3 +3,9 @@ build/
 Godot/
 debug.log
 .vscode/
+node_modules/
+dist/
+.cache/
+.wrangler/
+.env*
+.dev.vars*

@@ -1,0 +1,22 @@
+{
+  "name": "godot-web-horde-hunter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare:web": "node deployment/prepare-web.mjs",
+    "check:assets": "node deployment/check-assets.mjs",
+    "preview": "wrangler dev",
+    "deploy:check": "wrangler deploy --dry-run",
+    "deploy": "node deployment/cloudflare-preflight.mjs && wrangler deploy",
+    "postinstall": "node deployment/ignore-tools.mjs",
+    "test:serving": "node deployment/test-serving.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.162.0",
+    "miniflare": "5.20261113.0-beta"
+  }
+}
