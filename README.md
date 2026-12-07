@@ -70,6 +70,6 @@ CompatibilityレンダラーとWeb向けシングルスレッドのプリセッ�
 
 ### Cloudflare Workersでの公開
 
-`.github/workflows/web-workers.yml` は `web-release` へのpushで Godot 4.7.2 のWeb版を生成し、WASMをgzip圧縮して25 MiB以内か検査します。Workerが `Content-Encoding: gzip` を付けて配信します。ローカル配信テストで解凍結果、WASM、HTTP応答も確認します。
+`.github/workflows/web-workers.yml` は `main` へのpushで Godot 4.7.2 のWeb版を生成し、WASMをgzip圧縮して25 MiB以内か検査します。Workerが `Content-Encoding: gzip` を付けて配信します。ローカル配信テストで解凍結果、WASM、HTTP応答も確認します。公開はGitHub Actionsではなく、Cloudflare Workers BuildsのGit連携が行います。
 
-公開先は専用の `godot-web-horde-hunter` Workerです。初期状態では公開を無効にしています。初回設定と無料枠の確認手順は [公開手順](deployment/README.md) を参照してください。`build/` と `dist/` はGitに含めず、GitHub Actionsで毎回生成します。Godotのバージョンを変更した場合は、ワークフローのバージョンとダウンロードファイルの検証用ハッシュも更新してください。
+公開先は専用の `godot-web-horde-hunter` Workerです。初回設定と無料枠の確認手順は [公開手順](deployment/README.md) を参照してください。`build/` と `dist/` はGitに含めず、ビルド時に毎回生成します。Godotのバージョンを変更した場合は、ビルドスクリプトとワークフローのバージョン、検証用ハッシュも更新してください。
