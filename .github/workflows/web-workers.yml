@@ -1,4 +1,4 @@
-name: Verify Godot Web build
+name: Build and deploy Godot Web
 on:
   push:
     branches: [main]
@@ -55,3 +55,14 @@ jobs:
             dist/
             build/asset-report.json
           retention-days: 3
+      - name: Deploy dedicated Worker
+        if: false # Cloudflare側のGit連携停止と認証設定の確認後に有効化する
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_FREE_PLAN_CONFIRMED: ${{ vars.CLOUDFLARE_FREE_PLAN_CONFIRMED }}
+          CLOUDFLARE_WORKER_CREATED_FOR_THIS_REPO: ${{ vars.CLOUDFLARE_WORKER_CREATED_FOR_THIS_REPO }}
+        run: npm run deploy
+      - name: Report deployment disabled
+        if: vars.CLOUDFLARE_DEPLOY_ENABLED != 'true'
+        run: echo 'Build checked. Deployment disabled until Cloudflare credentials and dedicated Worker checks are ready.' >> "$GITHUB_STEP_SUMMARY"
