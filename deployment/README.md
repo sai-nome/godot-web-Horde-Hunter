@@ -13,4 +13,4 @@ Variables:
 - `CLOUDFLARE_DEPLOY_ENABLED=true`：デプロイを有効にする準備が整った後に設定
 - `CLOUDFLARE_WORKER_CREATED_FOR_THIS_REPO=true`：既存の `godot-web-horde-hunter` がこのゲーム専用だと確認した後に設定
 
-現時点では二重公開を避けるため、GitHub Actions のデプロイ処理も無効です。Workers Builds の接続を無効化し、認証と変数が登録できたら、ワークフローのデプロイ条件を有効にして `main` で実行します。その後は `main` の push で自動デプロイします。ビルド成功後、公開 URL で描画・操作・音声・実績保存を確認してください。
+Workers Builds の接続を無効化し、認証と変数が登録できたら、GitHub Actions のワークフローを `main` で実行します。その後は `main` の push で自動デプロイします。ビルド成功後、公開 URL で描画・操作・音声・実績保存を確認してください。
